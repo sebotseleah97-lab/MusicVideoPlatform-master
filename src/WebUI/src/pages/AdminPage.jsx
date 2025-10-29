@@ -1,0 +1,3 @@
+import React,{useEffect,useState} from 'react';
+import api from '../services/api';
+export default function AdminPage(){ const [message,setMessage]=useState(''); const [error,setError]=useState(''); useEffect(()=>{ (async()=>{ try{ const resp=await api.get('/auth/admin-only'); setMessage(resp.data?.message??JSON.stringify(resp.data)); }catch(ex){ setError(ex.response?.data||ex.message); } })(); },[]); return (<div><h2>Admin Page (Protected)</h2>{message&&<div style={{color:'green'}}>{message}</div>}{error&&<div style={{color:'red'}}>{typeof error==='string'?error:JSON.stringify(error)}</div>}</div>); }
